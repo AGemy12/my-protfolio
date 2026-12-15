@@ -19,6 +19,7 @@ import { messageArgs } from "./site-texts-check";
 import en from "@/messages/en.json";
 import ar from "@/messages/ar.json";
 import { defaultCategories, defaultSettings } from "./defaults";
+import { withLaterFields } from "./project-fields";
 import { defaultContactForm } from "./contact-form";
 import { resources, type RefOptions, type ResourceKey } from "./resources";
 import type { Category, Message, Settings } from "./types";
@@ -48,7 +49,10 @@ export async function adminGet(resource: ResourceKey, id: string) {
   if (!isValidObjectId(id)) return null;
   await connectDB();
   const doc = await models[resource].findById(id).lean();
-  return doc ? serialize<Record<string, unknown> & { _id: string }>(doc) : null;
+  if (!doc) return null;
+  const item = serialize<Record<string, unknown> & { _id: string }>(doc);
+  // The form shows what the site shows, so saving an edit keeps those values.
+  return resource === "projects" ? withLaterFields(item) : item;
 }
 
 /**

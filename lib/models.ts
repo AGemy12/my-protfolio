@@ -60,6 +60,8 @@ const ProjectSchema = define(  {
     description: L,
     role: L,
     cover: String,
+    screen: String,
+    accent: String,
     gallery: { type: [String], default: [] },
     tech: { type: [String], default: [] },
     // Slug of a Category document (not an enum: categories are managed in the dashboard).

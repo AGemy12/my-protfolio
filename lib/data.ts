@@ -26,6 +26,7 @@ import {
 } from "./defaults";
 import { defaultContactForm, type ContactFormConfig } from "./contact-form";
 import { contactFormSchema } from "./schemas";
+import { withLaterFields } from "./project-fields";
 import type { Category, Experience, Project, Service, Settings, Skill } from "./types";
 
 /** Converts Mongo documents to plain JSON-safe objects (ObjectId/Date → string). */
@@ -119,7 +120,10 @@ export const getProjects = cache(async () => {
   ]);
   const names = new Map(categories.map((c) => [c.slug, c.name]));
   // A project whose category was removed falls back to showing the slug.
-  return projects.map((p) => ({ ...p, categoryName: names.get(p.category) ?? { en: p.category, ar: p.category } }));
+  return projects.map((p) => ({
+    ...withLaterFields(p),
+    categoryName: names.get(p.category) ?? { en: p.category, ar: p.category },
+  }));
 });
 export const getExperience = cache(() =>
   list<Experience>(ExperienceModel, { published: true }, defaultExperience, "exp"),

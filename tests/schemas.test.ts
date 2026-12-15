@@ -81,5 +81,18 @@ describe("projectSchema", () => {
     expect(projectSchema.safeParse({ ...base, liveUrl: "javascript:alert(1)" }).success).toBe(false);
     expect(projectSchema.safeParse({ ...base, liveUrl: "https://example.com" }).success).toBe(true);
     expect(projectSchema.safeParse({ ...base, cover: "/images/a.png" }).success).toBe(true);
+    expect(projectSchema.safeParse({ ...base, screen: "/images/a-fullpage.webp" }).success).toBe(true);
+    expect(projectSchema.safeParse({ ...base, screen: "javascript:alert(1)" }).success).toBe(false);
+  });
+
+  it("leaves the full-page screenshot empty unless one is given", () => {
+    expect(projectSchema.parse(base).screen).toBe("");
+  });
+
+  it("only accepts a #rrggbb card colour, or none", () => {
+    expect(projectSchema.parse(base).accent).toBe("");
+    expect(projectSchema.parse({ ...base, accent: "#7A1F33" }).accent).toBe("#7a1f33");
+    expect(projectSchema.safeParse({ ...base, accent: "maroon" }).success).toBe(false);
+    expect(projectSchema.safeParse({ ...base, accent: "#abc" }).success).toBe(false);
   });
 });

@@ -88,6 +88,13 @@ export const projectSchema = z.object({
   description: L(8000),
   role: L(120),
   cover: url,
+  screen: url,
+  accent: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .regex(/^(#[0-9a-f]{6})?$/, "Use a colour like #e34d00")
+    .default(""),
   gallery: z.array(url).max(20).default([]),
   tech: z.array(z.string().trim().min(1).max(40)).max(30).default([]),
   category: slug(60).default("other"),

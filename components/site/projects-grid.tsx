@@ -59,7 +59,7 @@ export function ProjectsGrid({ projects, categories: all }: { projects: Project[
       {shown.length === 0 ? (
         <p className="text-muted-foreground">{t("empty")}</p>
       ) : (
-        <motion.div layout className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <motion.div layout className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {shown.map((p, i) => (
               <motion.div
@@ -75,7 +75,7 @@ export function ProjectsGrid({ projects, categories: all }: { projects: Project[
                   project={p}
                   locale={locale}
                   priority={i < 3}
-                  labels={{ category: tr(p.categoryName, locale), private: t("private"), details: t("details") }}
+                  labels={{ category: tr(p.categoryName, locale), private: t("private") }}
                 />
               </motion.div>
             ))}

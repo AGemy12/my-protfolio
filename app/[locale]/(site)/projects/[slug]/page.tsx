@@ -109,13 +109,13 @@ export default async function ProjectPage({ params }: Props) {
               {t("viewAll")}
             </Link>
           </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {more.map((p) => (
               <ProjectCard
                 key={p._id}
                 project={p}
                 locale={locale}
-                labels={{ category: tr(p.categoryName, locale), private: t("private"), details: t("details") }}
+                labels={{ category: tr(p.categoryName, locale), private: t("private") }}
               />
             ))}
           </div>

@@ -50,6 +50,14 @@ export type Project = {
   description: L;
   role: L;
   cover: string;
+  /**
+   * A full-length screenshot of the site, one viewport wide (e.g. 1440 px) and as tall as the page.
+   * The LCD project cards scroll it on hover, as if browsing the site; without it they show the cover.
+   * Missing on projects saved before the field existed.
+   */
+  screen?: string;
+  /** The project's colour as #rrggbb: it tints the card's stage. Missing or "" → the site's orange. */
+  accent?: string;
   gallery: string[];
   tech: string[];
   /** Slug of a Category. */

@@ -51,13 +51,66 @@ function useUploader() {
 
 const isPdf = (url: string) => /\.pdf($|\?)/i.test(url);
 
+/** A #rrggbb colour: a swatch that opens the system picker, the hex code, and a reset. */
+export function ColorField({
+  label,
+  hint,
+  value,
+  onChange,
+  fallback = "#e34d00",
+}: {
+  label: string;
+  hint?: string;
+  value: string;
+  onChange: (hex: string) => void;
+  /** What the swatch shows while the field is empty. */
+  fallback?: string;
+}) {
+  const t = useTranslations("admin.common");
+  const id = useId();
+  const valid = /^#[0-9a-f]{6}$/i.test(value);
+
+  return (
+    <div className="sm:col-span-2">
+      <FieldLabel htmlFor={id}>{label}</FieldLabel>
+      {hint && <p className="-mt-1 mb-3 text-xs text-muted-foreground">{hint}</p>}
+      <div className="flex items-center gap-2">
+        <input
+          type="color"
+          aria-label={label}
+          value={valid ? value.toLowerCase() : fallback}
+          onChange={(e) => onChange(e.target.value)}
+          className="h-9 w-11 shrink-0 cursor-pointer rounded-md border bg-transparent p-1"
+        />
+        <Input
+          id={id}
+          value={value}
+          onChange={(e) => onChange(e.target.value.trim())}
+          placeholder={fallback}
+          dir="ltr"
+          maxLength={7}
+          className="w-32 font-mono"
+        />
+        {value && (
+          <Button type="button" variant="ghost" size="sm" onClick={() => onChange("")}>
+            {t("remove")}
+          </Button>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export function FileField({
   label,
+  hint,
   value,
   onChange,
   accept = "image/*",
 }: {
   label: string;
+  /** A line of help under the label. */
+  hint?: string;
   value: string;
   onChange: (url: string) => void;
   accept?: string;
@@ -70,6 +123,7 @@ export function FileField({
   return (
     <div className="sm:col-span-2">
       <FieldLabel htmlFor={id}>{label}</FieldLabel>
+      {hint && <p className="-mt-1 mb-3 text-xs text-muted-foreground">{hint}</p>}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <div className="relative grid size-24 shrink-0 place-items-center overflow-hidden rounded-lg border border-dashed bg-muted">
           {value && !isPdf(value) ? (

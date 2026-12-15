@@ -125,7 +125,7 @@ export async function deleteItem(resource: ResourceKey, id: string): Promise<Act
     if (removed && resource === "projects") {
       // Cleans up the project's images after the response, so the list updates right away.
       after(() =>
-        deleteUnusedBlobs([removed.cover, ...((removed.gallery as unknown[]) ?? [])]).catch((error) =>
+        deleteUnusedBlobs([removed.cover, removed.screen, ...((removed.gallery as unknown[]) ?? [])]).catch((error) =>
           console.error("[blob cleanup]", error),
         ),
       );

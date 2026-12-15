@@ -28,8 +28,11 @@ export type Field =
   /** A choice among the items of another collection (stored by slug), e.g. a project's category. */
   | { name: string; type: "ref"; ref: ResourceKey; half?: boolean }
   | { name: string; type: "switch" }
-  | { name: string; type: "image" }
+  /** `hint` shows the `fields.<name>Hint` text under the label. */
+  | { name: string; type: "image"; hint?: boolean }
   | { name: string; type: "images" }
+  /** A #rrggbb colour; `hint` as for "image". */
+  | { name: string; type: "color"; hint?: boolean }
   | { name: string; type: "tags" }
   | { name: string; type: "skillIcon" | "serviceIcon"; half?: boolean };
 
@@ -59,6 +62,8 @@ export const resources: Record<ResourceKey, ResourceConfig> = {
       { name: "description", type: "ltextarea", rows: 8 },
       { name: "role", type: "ltext" },
       { name: "cover", type: "image" },
+      { name: "screen", type: "image", hint: true },
+      { name: "accent", type: "color", hint: true },
       { name: "gallery", type: "images" },
       { name: "tech", type: "tags" },
       { name: "category", type: "ref", ref: "categories", half: true },
@@ -70,7 +75,7 @@ export const resources: Record<ResourceKey, ResourceConfig> = {
       { name: "published", type: "switch" },
     ],
     empty: {
-      title: l(), slug: "", summary: l(), description: l(), role: l(), cover: "", gallery: [], tech: [],
+      title: l(), slug: "", summary: l(), description: l(), role: l(), cover: "", screen: "", accent: "", gallery: [], tech: [],
       category: "", year: new Date().getFullYear(), liveUrl: "", repoUrl: "", featured: false,
       published: true, order: 0,
     },

@@ -10,9 +10,10 @@ import {
   type Settings,
 } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { pickHomeProjects } from "@/lib/home-projects";
 import { Reveal } from "./reveal";
 import { Eyebrow, Section, SectionLink } from "./section";
-import { ShowcaseCard } from "./project-showcase";
+import { ProjectStory } from "./project-story";
 import { ContactForm } from "./contact-form";
 import { Socials } from "./socials";
 import { getContactForm } from "@/lib/data";
@@ -132,16 +133,11 @@ export async function ExperienceSection({ items }: { items: Experience[] }) {
   );
 }
 
-/* ── Projects: a quiet gallery — the featured build wide, then pairs ──────── */
+/* ── Projects: the story ────────────────────────────────────────────────── */
 
 export async function ProjectsSection({ projects }: { projects: Project[] }) {
   const locale = await getLocale();
   const t = await getTranslations("projects");
-  const lead = projects.find((p) => p.featured) ?? projects[0];
-  const rest = projects
-    .filter((p) => p._id !== lead._id)
-    .sort((a, b) => (b.year || 0) - (a.year || 0))
-    .slice(0, 4);
 
   return (
     <Section
@@ -150,25 +146,11 @@ export async function ProjectsSection({ projects }: { projects: Project[] }) {
       title={t("title")}
       action={<SectionLink href="/projects">{t("viewAll")}</SectionLink>}
     >
-      <div className="grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:gap-x-10 lg:gap-y-16">
-        <Reveal className="sm:col-span-2">
-          <ShowcaseCard
-            project={lead}
-            locale={locale}
-            lead
-            priority
-            labels={{
-              category: tr(lead.categoryName, locale),
-              featured: lead.featured ? t("featured") : undefined,
-            }}
-          />
-        </Reveal>
-        {rest.map((p, i) => (
-          <Reveal key={p._id} delay={(i % 2) * 0.08}>
-            <ShowcaseCard project={p} locale={locale} labels={{ category: tr(p.categoryName, locale) }} />
-          </Reveal>
-        ))}
-      </div>
+      <ProjectStory
+        projects={pickHomeProjects(projects)}
+        locale={locale}
+        labels={{ details: t("details"), live: t("live") }}
+      />
     </Section>
   );
 }

@@ -17,6 +17,7 @@ import { LoadingButton } from "@/components/ui/loading-button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { FieldLabel, PageHeader } from "./ui";
 import {
+  ColorField,
   FileField,
   GalleryField,
   IconPicker,
@@ -141,6 +142,7 @@ export function ResourceForm({
           <FileField
             key={field.name}
             label={label(field.name)}
+            hint={field.hint ? t(`fields.${field.name}Hint` as never) : undefined}
             value={(value as string) ?? ""}
             onChange={(v) => set(field.name, v)}
           />
@@ -151,6 +153,16 @@ export function ResourceForm({
             key={field.name}
             label={label(field.name)}
             value={(value as string[]) ?? []}
+            onChange={(v) => set(field.name, v)}
+          />
+        );
+      case "color":
+        return (
+          <ColorField
+            key={field.name}
+            label={label(field.name)}
+            hint={field.hint ? t(`fields.${field.name}Hint` as never) : undefined}
+            value={(value as string) ?? ""}
             onChange={(v) => set(field.name, v)}
           />
         );
